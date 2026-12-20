@@ -25,8 +25,7 @@ const { noMarginTop = false, class: className, ...attrs } = Astro.props;
   >
     <Socials />
     <div class="my-2 text-sm text-foreground/75">
-      &#169; {currentYear}
-      {SITE.author}
+      {`© ${currentYear} ${SITE.author}`}
     </div>
   </div>
 </footer>
