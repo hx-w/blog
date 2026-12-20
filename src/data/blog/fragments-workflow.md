@@ -1,9 +1,8 @@
 ---
-title: 改造Memos，用 Fragments Skill 管理我的思维碎片
+title: "改造Memos，用 Fragments Skill 管理我的思维碎片"
 pubDatetime: 2026-03-27T13:00:00.000Z
 description: "将 Memos 改造为支持 daily log 和 MCP，通过 Fragments skill 让 AI agent 自动记录和消费想法与工作日志。"
-tags: ["tools", "life"]
-draft: false
+tags: ["engineering", "tools"]
 ---
 
 灵感该记在哪个 App、用什么格式以及打什么标签 这些问题本身就是认知负担。创业时最痛苦的不是没想法，而是想法太多却留不住——走路时冒出的灵感、聊天中做的决策、随手记下的待办，它们散落在不同的地方，等需要时已经找不回来。

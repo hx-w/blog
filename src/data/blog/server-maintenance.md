@@ -1,8 +1,8 @@
 ---
 title: "运维记录"
 pubDatetime: 2021-02-05T07:48:32.000Z
-tags: ["devops"]
-description: "用来记录我操作ubuntu系/windows服务器的一些需要注意的点  版本 我一直用的是ubuntu的服务器，更关心服务器版本。 ubuntu目前稳定版为LTS(Long-Term-Support)，每两年发布一次，且永久免费。 国内不同服务器厂商提供的ubuntu云服务器不尽相同： - [三丰云..."
+description: "整理日常操作 Ubuntu 与 Windows 云服务器时踩过的坑，记录系统版本选择与常用运维注意事项。"
+tags: ["devops", "note"]
 ---
 
 用来记录我操作ubuntu系/windows服务器的一些需要注意的点

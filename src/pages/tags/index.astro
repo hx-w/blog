@@ -6,19 +6,56 @@ import Tag from "@/components/Tag.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import getUniqueTags from "@/utils/getUniqueTags";
+import getPostsByTag from "@/utils/getPostsByTag";
 import { SITE } from "@/config";
+
+const FORMAT_TAGS = new Set(["note", "tutorial", "paper", "translation"]);
 
 const posts = await getCollection("blog");
 
-let tags = getUniqueTags(posts);
+const tagsWithCount = getUniqueTags(posts)
+  .map(({ tag, tagName }) => ({
+    tag,
+    tagName,
+    count: getPostsByTag(posts, tag).length,
+  }))
+  .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+
+const topicTags = tagsWithCount.filter(({ tag }) => !FORMAT_TAGS.has(tag));
+const formatTags = tagsWithCount.filter(({ tag }) => FORMAT_TAGS.has(tag));
 ---
 
 <Layout title={`标签 | ${SITE.title}`}>
   <Header />
-  <Main pageTitle="标签" pageDesc="浏览全部文章标签。">
-    <ul class="flex flex-wrap gap-6">
-      {tags.map(({ tag, tagName }) => <Tag {tag} {tagName} />)}
-    </ul>
+  <Main pageTitle="标签">
+    {
+      topicTags.length > 0 && (
+        <section class="mb-8">
+          <h2 class="mb-4 text-sm font-medium tracking-wider text-foreground/60">
+            主题
+          </h2>
+          <ul class="flex flex-wrap gap-x-6 gap-y-4">
+            {topicTags.map(({ tag, tagName, count }) => (
+              <Tag {tag} {tagName} {count} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    {
+      formatTags.length > 0 && (
+        <section class="mb-8">
+          <h2 class="mb-4 text-sm font-medium tracking-wider text-foreground/60">
+            类型
+          </h2>
+          <ul class="flex flex-wrap gap-x-6 gap-y-4">
+            {formatTags.map(({ tag, tagName, count }) => (
+              <Tag {tag} {tagName} {count} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
   </Main>
   <Footer />
 </Layout>

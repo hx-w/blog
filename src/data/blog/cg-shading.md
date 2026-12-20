@@ -1,8 +1,8 @@
 ---
 title: "计算机图形学-着色"
 pubDatetime: 2020-11-30T11:54:32.000Z
+description: "记录计算机图形学中着色（Shading）与光照模型的基础概念，包括漫反射、高光与常见着色频率。"
 tags: ["graphics", "note"]
-description: "概述 本文章用来记录计算机图形学中与 着色(shading) 相关的知识。  着色的定义 在绘画过程中引入明暗或颜色的不同。  \"The darkening or coloring of an illustration or diagram with parallel lines  or a blo..."
 ---
 
 ## 概述

@@ -1,8 +1,8 @@
 ---
 title: "SCU教务处爬虫记录"
 pubDatetime: 2021-01-06T09:50:14.000Z
-tags: ["python", "tutorial", "scu"]
-description: "概述 记录爬取scu教务处的事项。  模拟登陆 使用保存爬虫状态 首先需要进行登录： 前往登录界面，F12打开network，输入错误的登录信息可以查看网络请求记录。 真正有用的登录请求信息已经标出。 只需要对照着中的(POST)、和 使用进行请求即可。 注意 1. 中的参数是装了基兄的scu插件才..."
+description: "记录使用 Python requests 模拟登录并抓取四川大学教务处页面数据的请求分析与实现细节。"
+tags: ["scu", "python", "tutorial"]
 ---
 
 ## 概述

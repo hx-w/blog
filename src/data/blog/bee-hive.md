@@ -3,7 +3,7 @@ title: "蜜蜂与蜂群"
 pubDatetime: 2026-09-14T00:30:00.000Z
 modDatetime: 2026-09-14T02:59:00.000Z
 description: "agent已经事实上取代了两年前几乎所有的我需要参与的工作。那接下来我和agent的工作模式，也许需要一次重构"
-tags: ["note"]
+tags: ["engineering", "tools"]
 ---
 
 和agent完成相同高质量任务交付的前提下，人类独立完成需要耗费的时间也越来越久。

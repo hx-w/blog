@@ -44,21 +44,24 @@ Rules:
 ## Tag Rules
 
 - Use 1 to 3 tags per post.
+- Always put the primary topic tag first, optional secondary topic/language tag second, and format tag last.
 - Reuse the existing tag system first:
-  - `algorithm`
-  - `cpp`
-  - `devops`
-  - `game-dev`
-  - `graphics`
-  - `life`
-  - `note`
-  - `paper`
-  - `python`
-  - `scu`
-  - `tools`
-  - `translation`
-  - `tutorial`
-- Prefer one primary topic tag plus zero to two auxiliary tags.
+  - Primary topics:
+    - `algorithm`
+    - `cpp`
+    - `devops`
+    - `engineering`
+    - `game-dev`
+    - `graphics`
+    - `life`
+    - `python`
+    - `scu`
+    - `tools`
+  - Format / auxiliary tags:
+    - `note`
+    - `paper`
+    - `translation`
+    - `tutorial`
 - Use lowercase English words or kebab-case only.
 - Only introduce a new tag when no existing tag fits and the new tag is likely to be reused by multiple future posts.
 - Do not create one-off tags for a single article.
@@ -66,13 +69,14 @@ Rules:
 Quick mapping:
 
 - Algorithms and data structures: `algorithm`
-- C++ engineering: `cpp`
+- C++ language and implementation: `cpp`
 - Deployment, server work, build pipelines: `devops`
+- Software engineering, agile practice, architecture, AI agent workflows: `engineering`
 - Graphics, rendering, geometry, shading: `graphics`
 - Tooling, scripts, automation, workflow helpers: `tools`
 - Reading notes or paper summaries: `paper` or `note`
 - Step-by-step practical guides: `tutorial`
-- Translations: `translation` plus one topic tag
+- Translations: primary topic tag plus `translation`
 - Personal reflections or non-technical records: `life`
 
 ## Body Format

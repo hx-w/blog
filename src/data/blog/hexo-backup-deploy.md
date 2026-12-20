@@ -1,8 +1,8 @@
 ---
 title: "[LEGACY] 脚本化备份hexo项目&部署博客"
 pubDatetime: 2020-11-25T05:16:10.000Z
+description: "记录用 Git 备份分支与 Shell 脚本自动保存 Hexo 博客源码并完成静态页面部署的方案。"
 tags: ["devops", "tools"]
-description: "概述 我习惯了用typora写markdown文件，前几天写博客时突然文件内容全部丢失，找到的最近的备份还是半个小时之前的内容，还是觉得很遗憾。 由于hexo部署博客内容是先在本地将markdown渲染成html再传到github上部署，所以github上是没有博客的原稿markdown内容的。 为..."
 ---
 
 ## 概述

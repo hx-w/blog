@@ -1,8 +1,8 @@
 ---
 title: "Mesh Deformation Transfer"
 pubDatetime: 2022-10-20T06:39:27.000Z
+description: "精读经典论文 Deformation Transfer for Triangle Meshes，推导三角网格仿射变换、对应关系求解与形变迁移优化目标。"
 tags: ["graphics", "paper"]
-description: "Deformation Transfer For Triangle Mesh  概述 问题描述 对于两个具有一定视觉相似度的三角网格：原网格  和目标网格 ，根据原网格已知的变形序列 ，生成目标网格的对应的变形序列。 问题假设 1.  和  中的网格分别具有相同的拓扑结构，但两个集合对应网格之间不要..."
 ---
 
 # Deformation Transfer For Triangle Mesh

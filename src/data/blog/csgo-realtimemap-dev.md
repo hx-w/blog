@@ -1,8 +1,8 @@
 ---
 title: "CSGO-RealTimeMap开发记录"
 pubDatetime: 2020-12-05T13:53:25.000Z
-tags: ["game-dev", "tutorial"]
-description: "介绍 CSGO-RealTimeMap是一个致力于将CSGO服务器内的信息实时显示到网页上的一个无数据库项目，灵感来源自Minecraft的插件dynmap。 插件分为两部分：游戏服务器的sourcemod插件和服务器本地的网站。 项目开源地址：GitHub。 开发日期：2020-12-3至2021..."
+description: "记录开源项目 CSGO-RealTimeMap 的设计与实现，利用 SourceMod 插件和本地网页无数据库实时展示对局地图信息。"
+tags: ["game-dev", "note"]
 ---
 
 ## 介绍

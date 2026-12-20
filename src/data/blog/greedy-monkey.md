@@ -1,8 +1,8 @@
 ---
 title: "贪心的猴子"
 pubDatetime: 2022-01-21T03:32:38.000Z
-tags: ["algorithm"]
 description: "在已知猴子总数和每只猴子的最少香蕉需求量时，如何计算至少需要准备多少香蕉，才能保证每只猴子都满足需求。"
+tags: ["algorithm"]
 ---
 
 ## 题目

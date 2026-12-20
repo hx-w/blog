@@ -1,8 +1,8 @@
 ---
 title: "基本空间向量搜索引擎理论(译)"
 pubDatetime: 2019-01-05T16:00:00.000Z
-tags: ["paper", "translation"]
-description: "说明 - 文本主要翻译Vidiot的原文地址，并且阐述理论的应用。 - 我尽可能还原原文并且减少翻译的生硬，但是由于翻译经验不足，如有些内容翻译不准确还请去阅读原文。  原文翻译  Basic Vector Space Search Engine Theory LA 2600 — January 2..."
+description: "翻译 Vidiot 的《Basic Vector Space Search Engine Theory》，介绍向量空间模型在文本检索与相似度计算中的基本原理。"
+tags: ["algorithm", "paper", "translation"]
 ---
 
 # 说明

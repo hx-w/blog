@@ -1,8 +1,8 @@
 ---
 title: "基于ID3算法的决策树实现"
 pubDatetime: 2018-11-19T16:00:00.000Z
+description: "以实验项目为例，梳理基于信息增益的 ID3 决策树构建原理、数据结构设计与实现分析。"
 tags: ["algorithm", "python"]
-description: "Decision Tree - name: He Xiang (贺翔)  - date: 2018-11-10 - Experimental enviroment    OS: Windows 10       IDE: Visual Studio 2017 & vim 8.1 ------  Re..."
 ---
 
 # Decision Tree

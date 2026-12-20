@@ -2,8 +2,7 @@
 title: "Garmin表盘开发入门：Monkey C与Connect IQ完全指南"
 pubDatetime: 2026-03-09T09:00:00.000Z
 description: "以开源项目Segment34为例，系统介绍Garmin表盘开发的全流程：Monkey C语言、Connect IQ SDK、项目结构、自定义字体、后台服务、编译部署。"
-tags: ["tutorial", "tools"]
-draft: false
+tags: ["tools", "tutorial"]
 ---
 
 最近想给Garmin手表装一个好看的表盘，在GitHub上发现了[Segment34](https://github.com/ludw/Segment34mkII)这个开源项目——采用复古的34段数码管显示风格，集成了心率、天气、月相等多种数据，视觉上非常独特。

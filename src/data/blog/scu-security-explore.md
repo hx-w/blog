@@ -1,8 +1,8 @@
 ---
 title: "对SCU网络服务安全性的第一次探索"
 pubDatetime: 2021-10-12T13:39:09.000Z
+description: "分析川大疫情防控每日报系统的接口请求与定位参数结构，记录一次合法合规的校园 Web 接口探索。"
 tags: ["scu", "python"]
-description: "对【川大疫情防控每日报系统】的探索  前言 本文中的数据皆由合理/合法途径获取，旨在课业之余找点乐趣，别无其他。  API  百度地图API  这里指百度地图的逆地理编码服务，下文中的为scu提供的  URL [GET] https://api.map.baidu.com/reversegeocod..."
 ---
 
 # 对【川大疫情防控每日报系统】的探索

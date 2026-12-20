@@ -1,8 +1,8 @@
 ---
 title: "计算机图形学-实时渲染管线"
 pubDatetime: 2020-12-01T02:17:35.000Z
+description: "梳理计算机图形学实时渲染管线的核心阶段，涵盖几何处理、光栅化与片元着色的基本流程。"
 tags: ["graphics", "note"]
-description: "概述 记录描述计算机图形学中 实时渲染管线 (Real-time Rendering Pipeline)的内容。  渲染流水线 整个流程都是在硬件(显卡)中实现的。 整理流程可以认为包括三大部分：几何图形处理(顶点和三角形变换)，光栅化和Fragment处理。  Fragments可以理解为像素，如..."
 ---
 
 ## 概述

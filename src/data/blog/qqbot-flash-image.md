@@ -1,8 +1,8 @@
 ---
 title: "qqbot插件-闪照转发"
 pubDatetime: 2021-04-06T14:50:50.000Z
-tags: ["tools", "tutorial"]
 description: "该 QQ 机器人使用 go-cqhttp 和 nonebot 框架，可以实现破解闪照并转发到指定 QQ 号的功能。原理是识别 CQ 码中的闪照字段并将其转换为普通图片消息。"
+tags: ["tools", "python", "tutorial"]
 ---
 
 > 该 QQ 机器人使用 [go-cqhttp](https://github.com/Mrs4s/go-cqhttp) 和 [nonebot](https://github.com/nonebot/nonebot) 框架。

@@ -1,8 +1,8 @@
 ---
 title: "计算机图形学-抗混叠"
 pubDatetime: 2020-11-25T08:14:14.000Z
+description: "整理计算机图形学中混叠现象的成因，以及采样定理、滤波与反走样（Anti-Aliasing）的基本思路。"
 tags: ["graphics", "note"]
-description: "概述 本文致力于记录有关计算机图形学中抗混叠/反走样(anti-aliasing)的相关知识:snowman:。  混叠的产生 计算机图形学的光栅化就是屏幕对二维图像的采样，是一个连续到离散变化的过程。 在采样的过程中会产生错误的现象(Artifacts)： - 锯齿(Jaggies)——空间采样..."
 ---
 
 ## 概述
