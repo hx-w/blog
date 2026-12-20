@@ -57,12 +57,18 @@ const ogImage = ogImageUrl
   ? new URL(ogImageUrl, Astro.url.origin).href
   : undefined;
 
+const postPath = getPath(post.id, post.filePath);
+
 const layoutProps = {
   title: `${title} | ${SITE.title}`,
+  headline: title,
   author,
   description,
   pubDatetime,
   modDatetime,
+  tags,
+  markdownUrl: `${postPath}/index.md`,
+  pageType: "article" as const,
   canonicalURL,
   ogImage,
   scrollSmooth: true,
@@ -126,7 +132,6 @@ const nextPost =
     <BackToTopButton />
 
     <ShareLinks title={title} description={description} ogImage={ogImage} />
-
 
     <!-- Previous/Next Post Buttons -->
     <div data-pagefind-ignore class="grid grid-cols-1 gap-6 sm:grid-cols-2">

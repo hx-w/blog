@@ -6,6 +6,7 @@ import "@/styles/global.css";
 
 type Props = {
   title?: string;
+  headline?: string;
   author?: string;
   profile?: string;
   description?: string;
@@ -13,44 +14,147 @@ type Props = {
   canonicalURL?: string;
   pubDatetime?: Date;
   modDatetime?: Date | null;
+  tags?: string[];
+  markdownUrl?: string;
+  pageType?: "website" | "article" | "profile";
+  noindex?: boolean;
   scrollSmooth?: boolean;
 };
 
+const siteOrigin = (Astro.site ?? new URL(SITE.website)).origin;
+
 const {
   title = SITE.title,
+  headline,
   author = SITE.author,
-  profile = SITE.profile,
   description = SITE.desc,
   ogImage = SITE.ogImage ? `/${SITE.ogImage}` : "/og.png",
-  canonicalURL = new URL(Astro.url.pathname, Astro.url),
+  canonicalURL = new URL(Astro.url.pathname, siteOrigin).href,
   pubDatetime,
   modDatetime,
+  tags = [],
+  markdownUrl,
+  pageType,
+  noindex = false,
   scrollSmooth = false,
 } = Astro.props;
 
-const socialImageURL = new URL(ogImage, Astro.url);
+const socialImageURL = new URL(ogImage, siteOrigin).href;
+const resolvedPageType = pageType ?? (pubDatetime ? "article" : "website");
+const isArticle = resolvedPageType === "article" && Boolean(pubDatetime);
+const articleHeadline = headline ?? title;
+
+const personEntity = {
+  "@type": "Person",
+  "@id": `${siteOrigin}/#person`,
+  name: author,
+  url: `${siteOrigin}/about/`,
+  sameAs: [
+    "https://github.com/hx-w",
+    "https://deepshape.cn",
+    "https://memos.deepshape.cn",
+    "https://space.bilibili.com/12301465",
+  ],
+  knowsAbout: [
+    "Computer Graphics",
+    "Geometry Processing",
+    "Software Engineering",
+    "AI Agent Workflows",
+    "Oral Medical Design",
+  ],
+};
+
+const blogEntity = {
+  "@type": "Blog",
+  "@id": `${siteOrigin}/#website`,
+  url: `${siteOrigin}/`,
+  name: SITE.title,
+  description: SITE.desc,
+  inLanguage: SITE.lang,
+  author: { "@id": `${siteOrigin}/#person` },
+  publisher: { "@id": `${siteOrigin}/#person` },
+};
+
+const graph: Record<string, unknown>[] = [personEntity, blogEntity];
+
+if (isArticle && pubDatetime) {
+  graph.push(
+    {
+      "@type": "BlogPosting",
+      "@id": `${canonicalURL}#article`,
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": canonicalURL,
+      },
+      isPartOf: { "@id": `${siteOrigin}/#website` },
+      headline: articleHeadline,
+      description,
+      image: socialImageURL,
+      url: canonicalURL,
+      inLanguage: SITE.lang,
+      datePublished: pubDatetime.toISOString(),
+      dateModified: (modDatetime ?? pubDatetime).toISOString(),
+      ...(tags.length > 0 && { keywords: tags }),
+      author: { "@id": `${siteOrigin}/#person` },
+      publisher: { "@id": `${siteOrigin}/#person` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "首页",
+          item: `${siteOrigin}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "文章",
+          item: `${siteOrigin}/posts/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: articleHeadline,
+          item: canonicalURL,
+        },
+      ],
+    }
+  );
+} else if (resolvedPageType === "profile") {
+  graph.push({
+    "@type": "ProfilePage",
+    "@id": canonicalURL,
+    url: canonicalURL,
+    name: title,
+    description,
+    inLanguage: SITE.lang,
+    isPartOf: { "@id": `${siteOrigin}/#website` },
+    mainEntity: { "@id": `${siteOrigin}/#person` },
+  });
+} else {
+  graph.push({
+    "@type": "WebPage",
+    "@id": canonicalURL,
+    url: canonicalURL,
+    name: title,
+    description,
+    inLanguage: SITE.lang,
+    isPartOf: { "@id": `${siteOrigin}/#website` },
+  });
+}
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  headline: `${title}`,
-  image: `${socialImageURL}`,
-  datePublished: `${pubDatetime?.toISOString()}`,
-  ...(modDatetime && { dateModified: modDatetime.toISOString() }),
-  author: [
-    {
-      "@type": "Person",
-      name: `${author}`,
-      ...(profile && { url: profile }),
-    },
-  ],
+  "@graph": graph,
 };
 ---
 
 <!doctype html>
 <html
   dir={SITE.dir}
-  lang=`${SITE.lang ?? "en"}`
+  lang={`${SITE.lang ?? "en"}`}
   class={`${scrollSmooth && "scroll-smooth"}`}
 >
   <head>
@@ -61,6 +165,12 @@ const structuredData = {
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
+    <meta
+      name="robots"
+      content={noindex
+        ? "noindex, nofollow"
+        : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"}
+    />
 
     <!-- General Meta Tags -->
     <title>{title}</title>
@@ -70,12 +180,20 @@ const structuredData = {
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={isArticle ? "article" : "website"} />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={socialImageURL} />
 
-    <!-- Article Published/Modified time -->
+    <!-- Article Metadata -->
+    {
+      isArticle && (
+        <meta property="article:author" content={`${siteOrigin}/about/`} />
+      )
+    }
     {
       pubDatetime && (
         <meta
@@ -92,6 +210,10 @@ const structuredData = {
         />
       )
     }
+    {
+      isArticle &&
+        tags.map(tag => <meta property="article:tag" content={tag} />)
+    }
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
@@ -100,28 +222,40 @@ const structuredData = {
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={socialImageURL} />
 
-    <!-- Google JSON-LD Structured data -->
+    <!-- Schema.org JSON-LD Structured Data -->
     <script
       type="application/ld+json"
       is:inline
       set:html={JSON.stringify(structuredData)}
     />
 
-    <!-- Enable RSS feed auto-discovery  -->
-    <!-- https://docs.astro.build/en/recipes/rss/#enabling-rss-feed-auto-discovery -->
+    <!-- RSS & LLM Discovery -->
     <link
       rel="alternate"
       type="application/rss+xml"
       title={SITE.title}
-      href={new URL("rss.xml", Astro.site)}
+      href={new URL("rss.xml", siteOrigin)}
     />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title={`${SITE.title} LLMs.txt`}
+      href={new URL("llms.txt", siteOrigin)}
+    />
+    {
+      markdownUrl && (
+        <link
+          rel="alternate"
+          type="text/markdown"
+          title={`${articleHeadline} (Markdown)`}
+          href={new URL(markdownUrl, siteOrigin)}
+        />
+      )
+    }
 
     <meta name="theme-color" content="" />
 
     {
-      // If PUBLIC_GOOGLE_SITE_VERIFICATION is set in the environment variable,
-      // include google-site-verification tag in the heading
-      // Learn more: https://support.google.com/webmasters/answer/9008080#meta_tag_verification&zippy=%2Chtml-tag
       PUBLIC_GOOGLE_SITE_VERIFICATION && (
         <meta
           name="google-site-verification"
