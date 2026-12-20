@@ -1,8 +1,8 @@
 export const SITE = {
-  website: "https://blog.scubot.com", // 替换为你部署后的 Netlify 域名
+  website: "https://blog.scubot.com",
   author: "Carol",
   profile: "https://github.com/hx-w",
-  desc: "口腔医疗设计技术、工程与创业笔记",
+  desc: "工程、图形学与口腔医疗设计笔记",
   title: "Carol's Blog",
   ogImage: "",
   lightAndDarkMode: true,

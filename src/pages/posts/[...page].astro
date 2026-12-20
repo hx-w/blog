@@ -20,7 +20,7 @@ const { page } = Astro.props;
 
 <Layout title={`文章 | ${SITE.title}`}>
   <Header />
-  <Main pageTitle="文章" pageDesc="这里是全部文章列表。">
+  <Main pageTitle="文章">
     <ul>
       {page.data.map(data => <Card {...data} />)}
     </ul>

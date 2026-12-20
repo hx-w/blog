@@ -35,7 +35,7 @@ const payload = createSharePayload({
       class="flex flex-col gap-3"
     >
       <div class="flex flex-none flex-col gap-1 md:items-start">
-        <span class="italic">分享这篇文章：</span>
+        <span class="text-sm text-foreground/75">分享</span>
         <div class="text-center">
           {SHARE_LINKS.map((social: ShareLink) =>
             social.type === "url" ? (
@@ -50,7 +50,7 @@ const payload = createSharePayload({
             ) : (
               <button
                 type="button"
-                class="group inline-flex scale-90 items-center gap-1 p-2 hover:text-accent hover:rotate-6 sm:p-1"
+                class="group inline-flex scale-90 items-center gap-1 p-2 hover:rotate-6 hover:text-accent sm:p-1"
                 title={social.linkTitle}
                 data-share-target={social.action}
               >
@@ -91,7 +91,7 @@ const payload = createSharePayload({
         </div>
 
         <div class="space-y-4 px-5 py-5">
-          <div data-share-dialog-actions class="flex flex-wrap gap-3"></div>
+          <div data-share-dialog-actions class="flex flex-wrap gap-3" />
 
           <div data-share-qrcode-wrap hidden class="space-y-3">
             <div class="flex justify-center rounded-2xl border border-dashed border-border bg-muted/30 p-4">
@@ -103,15 +103,13 @@ const payload = createSharePayload({
                 class="size-[220px] rounded-xl bg-white p-3"
               />
             </div>
-            <p class="text-sm text-foreground/75">
-              用微信扫一扫可以直接在手机里打开这篇文章。
-            </p>
+            <p class="text-sm text-foreground/75">微信扫一扫打开</p>
           </div>
 
           <p
             data-share-feedback
             class="min-h-6 text-sm leading-6 text-foreground/70"
-          ></p>
+          />
         </div>
       </dialog>
     </section>
@@ -129,10 +127,7 @@ const payload = createSharePayload({
   } from "@/utils/share";
 
   type ShareTarget = "wechat";
-  type ShareActionId =
-    | "system-share"
-    | "copy-link"
-    | "show-qrcode";
+  type ShareActionId = "system-share" | "copy-link" | "show-qrcode";
 
   function isWechatBrowser() {
     return /MicroMessenger/i.test(navigator.userAgent);
@@ -170,15 +165,20 @@ const payload = createSharePayload({
     root.dataset.shareReady = "true";
 
     const dialog = root.querySelector<HTMLDialogElement>("[data-share-dialog]");
-    const titleEl = root.querySelector<HTMLElement>("[data-share-dialog-title]");
+    const titleEl = root.querySelector<HTMLElement>(
+      "[data-share-dialog-title]"
+    );
     const descriptionEl = root.querySelector<HTMLElement>(
       "[data-share-dialog-description]"
     );
-    const actionsWrap = root.querySelector<HTMLElement>("[data-share-dialog-actions]");
+    const actionsWrap = root.querySelector<HTMLElement>(
+      "[data-share-dialog-actions]"
+    );
     const feedbackEl = root.querySelector<HTMLElement>("[data-share-feedback]");
     const qrWrap = root.querySelector<HTMLElement>("[data-share-qrcode-wrap]");
     const qrImage = root.querySelector<HTMLImageElement>("[data-share-qrcode]");
-    const closeButton = root.querySelector<HTMLButtonElement>("[data-share-close]");
+    const closeButton =
+      root.querySelector<HTMLButtonElement>("[data-share-close]");
 
     if (
       !dialog ||
@@ -253,8 +253,7 @@ const payload = createSharePayload({
         shareDialog.close();
       } catch (error) {
         if (!(error instanceof Error) || error.name !== "AbortError") {
-          shareFeedback.textContent =
-            "系统分享没有完成，你也可以改用复制链接或二维码。";
+          shareFeedback.textContent = "未能调用系统分享，可复制链接或扫码。";
         }
       }
     }

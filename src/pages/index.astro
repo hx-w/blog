@@ -22,43 +22,31 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 <Layout>
   <Header />
   <main id="main-content" data-layout="index" class="app-layout">
-    <section id="hero" class:list={["pt-8 pb-6", "border-b border-border"]}>
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        这里用来记记录一些好玩的内容
-      </h1>
-      <a
-        target="_blank"
-        href="/rss.xml"
-        class="inline-block"
-        aria-label="RSS 订阅"
-        title="RSS 订阅"
-      >
-        <IconRss
-          width={20}
-          height={20}
-          class="scale-125 stroke-accent stroke-3 rtl:-rotate-90"
-        />
-        <span class="sr-only">RSS 订阅</span>
-      </a>
-
-      <p>
-        最近在做口腔医疗设计相关的工作。平时会遇到不少具体问题：流程哪里别扭，工具哪里不顺手，技术到底能不能帮上忙。碰到有意思的，就记下来。
-      </p>
-      <p class="mt-2">
-        有时是工程化的思考，有时是图形学和几何处理的内容，有时只是一些不大不小的折腾记录。大部分内容没什么宏大主题，主要图个好玩。更详细的内容在
-        <LinkButton
-          class="underline decoration-dashed underline-offset-4 hover:text-accent"
-          href="/about"
+    <section id="hero" class:list={["pt-6 pb-5", "border-b border-border"]}>
+      <div class="my-3 flex items-center gap-2 sm:my-4">
+        <h1 class="text-3xl font-bold sm:text-4xl">记点有意思的</h1>
+        <a
+          target="_blank"
+          href="/rss.xml"
+          class="inline-flex items-center"
+          aria-label="RSS 订阅"
+          title="RSS 订阅"
         >
-          关于页面
-        </LinkButton>
-        。
+          <IconRss
+            width={20}
+            height={20}
+            class="scale-110 stroke-accent stroke-3 rtl:-rotate-90"
+          />
+          <span class="sr-only">RSS 订阅</span>
+        </a>
+      </div>
+
+      <p class="text-foreground/85">
+        工程、图形学、工具折腾，以及口腔医疗设计里的具体问题。
       </p>
       {
-        // only display if at least one social link is enabled
         SOCIALS.length > 0 && (
-          <div class="mt-4 flex max-sm:flex-col sm:items-center">
-            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">到处看看：</div>
+          <div class="mt-3">
             <Socials />
           </div>
         )
@@ -70,7 +58,7 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
         <section
           id="featured"
           class:list={[
-            "pt-12 pb-6",
+            "pt-8 pb-6",
             { "border-b border-border": recentPosts.length > 0 },
           ]}
         >
@@ -86,7 +74,7 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 
     {
       recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-12 pb-6">
+        <section id="recent-posts" class="pt-8 pb-6">
           <h2 class="text-2xl font-semibold tracking-wide">最新文章</h2>
           <ul>
             {recentPosts.map(

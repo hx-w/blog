@@ -63,15 +63,13 @@ export function getShareDialogContent(
   if (isInWechat) {
     return {
       title: "分享到微信",
-      description:
-        "当前页面已经在微信内打开，可以直接使用右上角菜单分享给朋友或朋友圈。",
+      description: "点击右上角菜单即可分享。",
     };
   }
 
   return {
     title: "分享到微信",
-    description:
-      "微信对普通网页没有开放通用直连分享协议。更稳妥的方式是复制链接、扫码打开，或在支持的设备上调用系统分享。",
+    description: "复制链接或扫码在微信中打开。",
   };
 }
 

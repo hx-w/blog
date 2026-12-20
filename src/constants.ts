@@ -33,19 +33,19 @@ export const SOCIALS: Social[] = [
   {
     name: "GitHub",
     href: "https://github.com/hx-w",
-    linkTitle: "访问我的 GitHub",
+    linkTitle: "GitHub",
     icon: IconGitHub,
   },
   {
     name: "Bilibili",
     href: "https://space.bilibili.com/12301465",
-    linkTitle: "访问我的 Bilibili",
+    linkTitle: "Bilibili",
     icon: IconBilibili,
   },
   {
     name: "Mail",
     href: "mailto:herixth@163.com",
-    linkTitle: "给我发邮件",
+    linkTitle: "邮件",
     icon: IconMail,
   },
 ] as const;
@@ -61,8 +61,8 @@ export const SHARE_LINKS: ShareLink[] = [
   {
     name: "Mail",
     type: "url",
-    href: "mailto:?subject=读一下这篇文章&body=",
-    linkTitle: "通过邮件分享这篇文章",
+    href: "mailto:?subject=分享文章&body=",
+    linkTitle: "邮件分享",
     icon: IconMail,
   },
 ] as const;

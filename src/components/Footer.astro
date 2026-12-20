@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { SITE } from "@/config";
 import Socials from "./Socials.astro";
 
 const currentYear = new Date().getFullYear();
@@ -23,10 +24,9 @@ const { noMarginTop = false, class: className, ...attrs } = Astro.props;
     ]}
   >
     <Socials />
-    <div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row">
-      <span>版权所有 &#169; {currentYear}</span>
-      <span class="hidden sm:inline">&nbsp;|&nbsp;</span>
-      <span>保留所有权利</span>
+    <div class="my-2 text-sm text-foreground/75">
+      &#169; {currentYear}
+      {SITE.author}
     </div>
   </div>
 </footer>
